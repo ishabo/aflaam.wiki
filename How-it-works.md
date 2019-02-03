@@ -14,15 +14,18 @@
 ```javascript
 // acionCreators.js
 
+// دالة إجرائية للإيفاد المباشر بواسطة الدالات التراكمية
 const saveMoviesAction = (movies) => ({
   movies,
   type: 'SAVE_MOVIES'
 });
 
+// دالة إجرائية للإيفاد الغير مباشر عن طريق دالات الساجا
 const fetchAndSaveMoviesAction = () => ({
   type: 'FETCH_AND_SAVE_MOVIES'
 });
 ```
+
 <p dir="rtl">
 يُفضّل خلق الدالات المولّدة للساجا في ملف خاص يحتوي على الاتصال بواجهات التطبيقات البرمجية وعمل الإيفاد لتخزين الحالة عند الاحتياج.
 </p>
@@ -66,7 +69,7 @@ const reducer = (state = { items: [] }, action) => {
 ```
 
 <p dir="rtl">
-ويبقى أن نُعِد المخزن لتلقّي طلبات الإيفاد من الساجا. في الكود التالي اجراء معتاد لخلق المخزن بالاضافة إلى حقنه بالبرنامج الوسيط الساجا.
+ويبقى أن نُعِدَّ المخزن لتلقّي طلبات الإيفاد من الساجا. في الكود التالي اجراء معتاد لخلق المخزن بالاضافة إلى حقنه بالبرنامج الوسيط الساجا.
 </p>
 
 ```javascript
@@ -76,7 +79,7 @@ import { all } from 'redux-saga/effects';
 import { watcher as moviesWatcher } from './sagas'
 import { rootReducers } '/reducers';
 
-export default function* rootSaga() {
+function* rootSaga() {
   yield all([
     moviesWatcher(),
   ]);
