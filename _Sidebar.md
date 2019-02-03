@@ -1,3 +1,3 @@
 # Saga: معالجة الآثار الجانبية للاجراءات الغير متزامنة
 
-(مقدمة)[Intro]
+(مقدمة)[https://github.com/ishabo/aflaam/wiki/Intro]
