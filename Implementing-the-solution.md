@@ -31,12 +31,11 @@ export default function* rootSagas() {
 ```
 
 <h2 dir="rtl">
-إنشاء دالات الساجا للأفلام
+إنشاء دالات الساجا للأفلام 
 </h2>
 
 ```javascript
 import { call, put, takeLatest } from "redux-saga/effects";
-import { types, saveMovies } from "../actions";
 import axios from "axios";
 
 
@@ -46,7 +45,7 @@ export function* fetchMoviesSaga({ purpose, searchKeyword }) {
     if (!result.data.Search) {
       throw new Error(`Unexpected data structure`);
     }
-    yield put(saveMovies(result.data.Search, purpose)); // purpose = الهدف - إن كان للتخزين الدائم أو المؤقت
+    yield put({'SAVE_MOVIES', { result.data.Search, purpose }}); // purpose = الهدف - إن كان للتخزين الدائم أو المؤقت
   } catch (error) {
     console.warn("An error occurred, could not fetch movies", error);
   }
@@ -90,3 +89,4 @@ class AddMovie extends React.Component {
    />
 }
 ```
+
