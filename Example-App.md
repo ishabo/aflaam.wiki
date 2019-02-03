@@ -24,7 +24,7 @@ http://localhost:3000
 وعندها ستشاهد صفحة كهذه:
 </p>
 
-[IMAGE PLACEHOLDER]
+![Aflaam](https://github.com/ishabo/aflaam/blob/master/public/images/aflaam.png)
 
 <p dir="rtl">
 في البداية، ننصحك بعمل جولة عبر ملفات التطبيق لكي تتآلف مع هيكليته.
