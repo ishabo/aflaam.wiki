@@ -99,4 +99,6 @@ sagaMiddleware.run(rootSaga);
 <Button onClick={this.props.dispatch({type: 'FETCH_AND_SAVE_MOVIES'})} />
 ```
 
+<p dir="rtl">
 وبذلك فإنك تفوّض الـSaga بعمل جميع اجراءات المنطق البرمجي دون دمجها مع ملفات المكوّنات التفاعلية الخاصة بالواجهة.
+</p>
