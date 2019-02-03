@@ -38,15 +38,14 @@ import { saveMoviesAction } from './actionCreators';
 // ...
 
 // دالة موّلدة - Generator Saga function 
-// 
-export function* fetchAndSaveMoviesSaga() {
+function* fetchAndSaveMoviesSaga() {
   const result = yield call(fetchMovies); 
   // منطق تسلسلي إضافي
   yield put(saveMoviesAction, result.data) // ستقوم بإيفاد الطلب إلى الدالات التراكمية reducer 
 }
 
-// Our watcher Saga: spawn a new incrementAsync task on each INCREMENT_ASYNC
-export function* watcher() { // هذه الدالة سيتم استخدامها أثناء إنشاء المخزن 
+// هذه الدالة سيتم استخدامها أثناء إنشاء المخزن 
+export function* watcher() {
   yield takeEvery('FETCH_AND_SAVE_MOVIES', fetchAndSaveMoviesSaga);
 }
 ```
