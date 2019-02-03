@@ -104,3 +104,98 @@ sagaMiddleware.run(rootSaga);
 <p dir="rtl">
 وبذلك فإنك تفوّض الساجا بعمل جميع اجراءات المنطق البرمجي دون دمجها مع ملفات المكوّنات التفاعلية الخاصة بالواجهة.
 </p>
+
+
+<h2 dir="rtl">
+بعض الدالات الخاصة للساجا
+</h2>
+
+<h3>
+takeEvery()
+</h3>
+
+<p dir="rtl">
+ في حال تم تنفيذ العديد من طلبات الإيفاد المرتبطة بالساجا في ذات الوقت، فإن الساجا ستنفذ جميعها.
+هذه الدالة يتم استخدامها بعد إنشاء دالات الساجة الخاصة بالتطبيق وربطها بالمخزن.
+</p>
+
+```javascript
+export function* watcher() {
+  yield takeEvery('SOME_ACTION_TYPE', function* () { ... });
+}
+```
+
+<h3>
+takeLatest()
+</h3>
+<p dir="rtl">
+في حال تم تنفيذ العديد من طلبات الإيفاد المرتبطة بالساجا في ذات الوقت، فإن الساجا ستنفذ الأخيرة فقط.
+هذه الدالة يتم استخدامها بعد إنشاء دالات الساجة الخاصة بالتطبيق وربطها بالمخزن.
+</p>
+
+```javascript
+export function* watcher() {
+  yield takeLatest('SOME_ACTION_TYPE', function* () { ... });
+}
+```
+
+<h3>
+put()
+</h3>
+<p dir="rtl">
+: هذه الدالة الخاصة تقوم بالإيفاد المباشر إلى Redux
+مثلاُ:
+</p>
+
+```javascript
+yield put({type: 'SAVE_SOMETHING'});
+```
+
+<p dir="rtl">
+هي ذات طلب الإيفاد من داخل مكوّن تفاعلي معين:
+</p>
+
+```javascript
+this.props.dispatch({type: 'SAVE_SOMETHING'});
+```
+
+
+<h3>
+call()
+</h3>
+<p dir="rtl">
+هذه الدالة هي لطلب دالات أخرى ناتجها هو وعد Promise
+مثلاُ:
+</p>
+
+```javascript
+try {
+  yield call(getListFromApi);
+} catch (error) {
+  ...
+}
+```
+
+<p dir="rtl">
+هي ذات تنفيذ لدالة axios أو fetch أو أي دالة ناتجها وعد:
+</p>
+
+```javascript
+getListFromApi().then(...).catch(...);
+```
+
+<h3>
+all()
+</h3>
+<p dir="rtl">
+- all: في حال كنت تريد تنفيذ العديد من الدالات الغير متزامنة داخل دالة ساجا معينة، فتستطيع جميعهم عن طريق مصفوفة معطاة لهذه الدالة.
+</p>
+
+
+```javascript
+yield all([put(...), call(...), put(...)])
+```
+
+<p dir="rtl">
+هذه ليست الدالات الخاصة الوحيدة للساجا، فهناك الكثير، ولكنها الأكثر استخداماً. 
+</p>
