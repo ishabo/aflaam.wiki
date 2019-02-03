@@ -4,6 +4,16 @@
 React و مكتبة ادارة الحالة العامة للتطبيقات وحيدة الصفحة: Redux، وأيضاً الدالّات الموّلدة Generator Functions في لغة جافاسكريبت ES6.
 </p>
 
+<p dir="rtl">
+<b>قاموس المصطلحات:</b><br />
+<ul dir="rtl">
+<li>React components: مكوّنات تفاعلية</li>
+<li>Dispatching action: طلب إيفاد</li>
+<li>Asynchronous: غير متزامن</li>
+<li>Reducers: دالات تراكمية</li>
+</ul>
+</p>
+
 <h1 dir="rtl">مقدمة</h1>
 
 <p dir="rtl">
