@@ -1,7 +1,3 @@
-<p dir="rtl">
-في هذ المثال سنقوم بمعاينة تطبيق بسيط تم كتابته بواسطة React، Redux و Styled-Components.
-</p>
-
 <h3 dir="rtl">
 شرح عام:
 </h3>
